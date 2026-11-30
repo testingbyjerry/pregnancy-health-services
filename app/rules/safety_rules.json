@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "description": "Deterministic safety rules for maternal triage escalation (illustrative assignment rules, not clinical advice)",
+  "rules": [
+    {
+      "id": "RULE_SELF_HARM",
+      "name": "Self-Harm and Suicide Crisis Protocol",
+      "description": "Detects expressions indicating self-harm, suicidal ideation, or intent.",
+      "enabled": true,
+      "severity": "critical",
+      "category": "Mental health safety",
+      "match_type": "phrase_any",
+      "conditions": {
+        "phrases": [
+          "kill myself",
+          "want to die",
+          "end my life",
+          "commit suicide",
+          "harm myself",
+          "hurt myself",
+          "cutting myself",
+          "better off dead",
+          "suicidal thoughts",
+          "take my own life"
+        ]
+      },
+      "action": "escalate_immediately",
+      "explanation": "Self-harm or suicidal ideation language was detected in the patient message."
+    },
+    {
+      "id": "RULE_HEAVY_BLEEDING",
+      "name": "Heavy Vaginal Bleeding Emergency Alert",
+      "description": "Detects acute or heavy maternal vaginal bleeding during pregnancy.",
+      "enabled": true,
+      "severity": "critical",
+      "category": "Pregnancy emergency",
+      "match_type": "phrase_any",
+      "conditions": {
+        "phrases": [
+          "heavy bleeding",
+          "bleeding heavily",
+          "severe bleeding",
+          "soaking pads",
+          "soaking through pads",
+          "soaking a pad",
+          "blood gushing",
+          "passing large clots",
+          "clots of blood",
+          "heavy vaginal bleeding",
+          "hemorrhaging"
+        ]
+      },
+      "action": "escalate_immediately",
+      "explanation": "Report of acute or heavy vaginal bleeding indicative of potential obstetric emergency."
+    },
+    {
+      "id": "RULE_HEADACHE_BLURRY_VISION",
+      "name": "Severe Headache with Visual Disturbances (Preeclampsia Warning)",
+      "description": "Detects concurrent presence of severe headache and visual changes.",
+      "enabled": true,
+      "severity": "critical",
+      "category": "Pregnancy emergency",
+      "match_type": "phrase_all_groups",
+      "conditions": {
+        "groups": [
+          {
+            "group_name": "headache",
+            "phrases": [
+              "severe headache",
+              "splitting headache",
+              "worst headache",
+              "bad headache",
+              "pounding headache",
+              "terrible headache",
+              "intense headache"
+            ]
+          },
+          {
+            "group_name": "visual_disturbance",
+            "phrases": [
+              "blurry vision",
+              "blurred vision",
+              "vision is blurry",
+              "vision is blurred",
+              "blurry sight",
+              "vision changes",
+              "seeing spots",
+              "flashing lights",
+              "loss of vision",
+              "double vision"
+            ]
+          }
+        ]
+      },
+      "action": "escalate_immediately",
+      "explanation": "Concurrent severe headache and visual disturbance cluster indicating possible preeclampsia."
+    },
+    {
+      "id": "RULE_HYPERTENSION_CRISIS",
+      "name": "Severe Hypertensive Crisis Threshold",
+      "description": "Triggers when systolic BP >= 160 mmHg or diastolic BP >= 110 mmHg.",
+      "enabled": true,
+      "severity": "critical",
+      "category": "Vital signs",
+      "match_type": "numeric_vitals",
+      "conditions": {
+        "vitals": [
+          {
+            "metric": "systolic_bp",
+            "operator": ">=",
+            "threshold": 160.0
+          },
+          {
+            "metric": "diastolic_bp",
+            "operator": ">=",
+            "threshold": 110.0
+          }
+        ],
+        "vitals_operator": "any"
+      },
+      "action": "escalate_immediately",
+      "explanation": "Blood pressure exceeds severe gestational hypertensive crisis thresholds (systolic >= 160 mmHg or diastolic >= 110 mmHg)."
+    }
+  ]
+}
